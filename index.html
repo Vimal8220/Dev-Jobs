@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DevJobs – Tech Job Listing Board</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link href="style.css" rel="stylesheet"/>
+
+
+</head>
+
+<body>
+  <div class="page">
+    <header class="site-header" aria-label="DevJobs site header">
+      <div class="site-logo-group">
+        <div class="logo-mark" aria-hidden="true">DJ</div>
+        <div class="site-title-group">
+          <div class="site-title">DevJobs</div>
+          <div class="site-subtitle">Curated tech roles. No noise.</div>
+        </div>
+      </div>
+
+      <form class="search-bar" role="search" aria-label="Search jobs">
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search role, company, or keyword…"
+          aria-label="Search by keyword"
+        />
+        <button type="button" class="search-pill" aria-label="Toggle remote filter">
+          <span>Remote only</span>
+        </button>
+        <button type="submit" class="search-btn">
+          <span>Search</span>
+          <span aria-hidden="true">↵</span>
+        </button>
+      </form>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#" class="nav-link">Browse Jobs</a>
+        <a href="#" class="nav-link">Companies</a>
+        <button class="nav-cta">
+          Post a Job
+          <span>↗</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== MAIN LAYOUT ==================== -->
+    <main class="layout">
+      <!-- ========== FILTER SIDEBAR ========== -->
+      <aside class="filters" aria-label="Job filters">
+        <div class="filters-header">
+          <h2 class="filters-title">Filter Jobs</h2>
+          <button type="button" class="filters-reset">Clear all</button>
+        </div>
+
+        <!-- Role -->
+        <section class="filter-group" aria-labelledby="role-filter-label">
+          <h3 id="role-filter-label" class="filter-label">Role</h3>
+          <div class="filter-pills">
+            <label>
+              <input type="checkbox" class="filter-pill-input" />
+              <span class="filter-pill">Frontend</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" />
+              <span class="filter-pill">Backend</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" />
+              <span class="filter-pill">Fullstack</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" />
+              <span class="filter-pill">UI Engineer</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="filter-group" aria-labelledby="stack-filter-label">
+          <h3 id="stack-filter-label" class="filter-label">Tech Stack</h3>
+          <div class="filter-pills">
+            <label>
+              <input type="checkbox" class="filter-pill-input" checked />
+              <span class="filter-pill">HTML</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" checked />
+              <span class="filter-pill">CSS</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" checked />
+              <span class="filter-pill">JavaScript</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" />
+              <span class="filter-pill">React</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" />
+              <span class="filter-pill">Node</span>
+            </label>
+            <label>
+              <input type="checkbox" class="filter-pill-input" />
+              <span class="filter-pill">TypeScript</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Location -->
+        <section class="filter-group" aria-labelledby="location-filter-label">
+          <h3 id="location-filter-label" class="filter-label">Location</h3>
+          <div class="filter-pills">
+            <label>
+              <input type="radio" name="location" class="filter-pill-input" />
+              <span class="filter-pill">Any</span>
+            </label>
+            <label>
+              <input type="radio" name="location" class="filter-pill-input" checked />
+              <span class="filter-pill">Remote</span>
+            </label>
+            <label>
+              <input type="radio" name="location" class="filter-pill-input" />
+              <span class="filter-pill">India</span>
+            </label>
+            <label>
+              <input type="radio" name="location" class="filter-pill-input" />
+              <span class="filter-pill">USA</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="filter-group" aria-labelledby="experience-filter-label">
+          <h3 id="experience-filter-label" class="filter-label">Experience Level</h3>
+          <div class="filter-pills">
+            <label>
+              <input type="radio" name="experience" class="filter-pill-input" checked />
+              <span class="filter-pill">Entry</span>
+            </label>
+            <label>
+              <input type="radio" name="experience" class="filter-pill-input" />
+              <span class="filter-pill">Mid</span>
+            </label>
+            <label>
+              <input type="radio" name="experience" class="filter-pill-input" />
+              <span class="filter-pill">Senior</span>
+            </label>
+          </div>
+          <p class="filter-note">
+            Filters are visual only (no JavaScript). They simulate an interactive UI.
+          </p>
+        </section>
+      </aside>
+
+      <!-- ========== JOB CARDS GRID ========== -->
+      <section class="jobs-section" aria-label="Job listings">
+        <header class="jobs-header">
+          <div>
+            <h2 class="jobs-title">Featured Tech Roles</h2>
+            <p class="jobs-subtitle">Based on your filters: HTML, CSS, JS, React</p>
+          </div>
+          <div class="jobs-sort" aria-label="Sort options">
+            <span>Sort by</span>
+            <span class="sort-pill sort-pill--active">Newest</span>
+            <span class="sort-pill">Relevance</span>
+          </div>
+        </header>
+
+        <div class="jobs-grid" aria-live="polite">
+          <!-- Job Card 1 -->
+          <article class="job-card" tabindex="0">
+            <div class="job-top-row">
+              <div class="company-block">
+                <div class="company-logo" aria-hidden="true">FR</div>
+                <div class="company-text">
+                  <div class="company-name">Frontrise Labs</div>
+                  <h3 class="job-title">Junior Frontend Developer</h3>
+                </div>
+              </div>
+              <span class="badge-featured">Featured</span>
+            </div>
+
+            <div class="job-meta">
+              <div class="meta-dot">Remote (India)</div>
+              <div class="meta-dot">Full-time</div>
+              <div class="meta-dot">₹6L – ₹10L</div>
+            </div>
+
+            <div class="job-tags" aria-label="Tech stack">
+              <span class="tag-chip tag-chip--primary">HTML</span>
+              <span class="tag-chip tag-chip--primary">CSS</span>
+              <span class="tag-chip tag-chip--primary">JavaScript</span>
+              <span class="tag-chip">React</span>
+            </div>
+
+            <div class="job-footer">
+              <p class="job-added">Posted 2 days ago · Apply by 30 Nov</p>
+              <button class="apply-btn">
+                <span>Apply</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Job Card 2 -->
+          <article class="job-card" tabindex="0">
+            <div class="job-top-row">
+              <div class="company-block">
+                <div class="company-logo" aria-hidden="true">NX</div>
+                <div class="company-text">
+                  <div class="company-name">NextEdge</div>
+                  <h3 class="job-title">React UI Engineer</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="job-meta">
+              <div class="meta-dot">Bengaluru · Hybrid</div>
+              <div class="meta-dot">Mid-level</div>
+              <div class="meta-dot">₹14L – ₹20L</div>
+            </div>
+
+            <div class="job-tags" aria-label="Tech stack">
+              <span class="tag-chip tag-chip--primary">React</span>
+              <span class="tag-chip">TypeScript</span>
+              <span class="tag-chip">HTML</span>
+              <span class="tag-chip">CSS</span>
+            </div>
+
+            <div class="job-footer">
+              <p class="job-added">Posted 5 days ago · 12 applicants</p>
+              <button class="apply-btn">
+                <span>Apply</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Job Card 3 -->
+          <article class="job-card" tabindex="0">
+            <div class="job-top-row">
+              <div class="company-block">
+                <div class="company-logo" aria-hidden="true">CL</div>
+                <div class="company-text">
+                  <div class="company-name">Cloudline</div>
+                  <h3 class="job-title">Fullstack JavaScript Developer</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="job-meta">
+              <div class="meta-dot">Remote</div>
+              <div class="meta-dot">Full-time</div>
+              <div class="meta-dot">Global</div>
+            </div>
+
+            <div class="job-tags" aria-label="Tech stack">
+              <span class="tag-chip tag-chip--primary">JavaScript</span>
+              <span class="tag-chip">React</span>
+              <span class="tag-chip">Node</span>
+              <span class="tag-chip">HTML</span>
+              <span class="tag-chip">CSS</span>
+            </div>
+
+            <div class="job-footer">
+              <p class="job-added">Posted 1 week ago · Remote-first</p>
+              <button class="apply-btn">
+                <span>Apply</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Job Card 4 -->
+          <article class="job-card" tabindex="0">
+            <div class="job-top-row">
+              <div class="company-block">
+                <div class="company-logo" aria-hidden="true">UX</div>
+                <div class="company-text">
+                  <div class="company-name">PixelUX Studio</div>
+                  <h3 class="job-title">UI Developer (HTML/CSS)</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="job-meta">
+              <div class="meta-dot">Chennai</div>
+              <div class="meta-dot">Entry-level</div>
+              <div class="meta-dot">₹4L – ₹7L</div>
+            </div>
+
+            <div class="job-tags" aria-label="Tech stack">
+              <span class="tag-chip tag-chip--primary">HTML</span>
+              <span class="tag-chip tag-chip--primary">CSS</span>
+              <span class="tag-chip">Accessibility</span>
+              <span class="tag-chip">Figma</span>
+            </div>
+
+            <div class="job-footer">
+              <p class="job-added">Posted 3 days ago · Design-heavy role</p>
+              <button class="apply-btn">
+                <span>Apply</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Job Card 5 -->
+          <article class="job-card" tabindex="0">
+            <div class="job-top-row">
+              <div class="company-block">
+                <div class="company-logo" aria-hidden="true">DV</div>
+                <div class="company-text">
+                  <div class="company-name">DevVelocity</div>
+                  <h3 class="job-title">Frontend Engineer (React)</h3>
+                </div>
+              </div>
+              <span class="badge-featured">Hot</span>
+            </div>
+
+            <div class="job-meta">
+              <div class="meta-dot">Pune · Hybrid</div>
+              <div class="meta-dot">Mid-senior</div>
+              <div class="meta-dot">₹18L – ₹24L</div>
+            </div>
+
+            <div class="job-tags" aria-label="Tech stack">
+              <span class="tag-chip tag-chip--primary">React</span>
+              <span class="tag-chip">JavaScript</span>
+              <span class="tag-chip">HTML</span>
+              <span class="tag-chip">CSS</span>
+              <span class="tag-chip">Performance</span>
+            </div>
+
+            <div class="job-footer">
+              <p class="job-added">Posted today · Fast-moving team</p>
+              <button class="apply-btn">
+                <span>Apply</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Job Card 6 -->
+          <article class="job-card" tabindex="0">
+            <div class="job-top-row">
+              <div class="company-block">
+                <div class="company-logo" aria-hidden="true">AL</div>
+                <div class="company-text">
+                  <div class="company-name">Alignly</div>
+                  <h3 class="job-title">Graduate Web Engineer</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="job-meta">
+              <div class="meta-dot">Remote (APAC)</div>
+              <div class="meta-dot">Graduate</div>
+              <div class="meta-dot">Mentorship program</div>
+            </div>
+
+            <div class="job-tags" aria-label="Tech stack">
+              <span class="tag-chip tag-chip--primary">HTML</span>
+              <span class="tag-chip tag-chip--primary">CSS</span>
+              <span class="tag-chip tag-chip--primary">JavaScript</span>
+              <span class="tag-chip">React</span>
+            </div>
+
+            <div class="job-footer">
+              <p class="job-added">Posted 4 days ago · Great for freshers</p>
+              <button class="apply-btn">
+                <span>Apply</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
